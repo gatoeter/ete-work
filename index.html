@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080614">
+<title>Éter Work</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+
+<!-- Pantallas de entrada: cargando, inicio de sesión y sin acceso -->
+<main class="gate" id="gate">
+  <section class="gate-card" aria-live="polite">
+    <svg class="gate-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="currentColor"/><ellipse cx="16" cy="16" rx="13" ry="6" stroke="currentColor" stroke-width="2" transform="rotate(-28 16 16)"/><circle cx="26" cy="9.5" r="2.2" fill="currentColor"/></svg>
+    <h1 class="gate-brand"><b>Éter</b><span>Work</span></h1>
+
+    <div id="gLoading">
+      <p class="gate-text">Cargando tu espacio de trabajo…</p>
+    </div>
+
+    <div id="gLogin" hidden>
+      <p class="gate-text">Proyectos y tareas del equipo, en un solo lugar. Entra con tu cuenta de Google.</p>
+      <button class="g-btn" id="googleBtn" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.57-5.17 3.57-8.81z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.95-2.92l-3.88-3c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.27a7.2 7.2 0 0 1 0-4.54v-3.1H1.27a12 12 0 0 0 0 10.74l4-3.1z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.44-3.44A11.5 11.5 0 0 0 12 0 12 12 0 0 0 1.27 6.63l4 3.1C6.22 6.88 8.87 4.77 12 4.77z"/></svg>
+        <span>Continuar con Google</span>
+      </button>
+      <p class="gate-err" id="gErr" role="alert"></p>
+    </div>
+
+    <div id="gNoAccess" hidden>
+      <p class="gate-text">Aún no tienes acceso. Pide a quien administra Éter Work que te invite con este correo.</p>
+      <p class="gate-mail" id="gMail"></p>
+      <div class="gate-actions">
+        <button class="btn" id="gRetry" type="button">Revisar de nuevo</button>
+        <button class="btn ghost" id="gOut" type="button">Cerrar sesión</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="currentColor"/><ellipse cx="16" cy="16" rx="13" ry="6" stroke="currentColor" stroke-width="2" transform="rotate(-28 16 16)"/><circle cx="26" cy="9.5" r="2.2" fill="currentColor"/></svg>
+      <div><b>Éter</b><span>Work</span></div>
+    </div>
+    <div class="side-label">Proyectos</div>
+    <nav class="projlist" id="projList" aria-label="Proyectos"></nav>
+    <form class="newproj" id="newProjForm" hidden>
+      <input class="input" id="newProjName" placeholder="Nombre del proyecto" maxlength="80" aria-label="Nombre del proyecto nuevo">
+      <div class="row">
+        <button class="btn primary sm" type="submit">Crear</button>
+        <button class="btn ghost sm" type="button" id="cancelProj">Cancelar</button>
+      </div>
+    </form>
+    <button class="btn ghost add-proj" id="addProjBtn" type="button" style="text-align:left" hidden>+ Nuevo proyecto</button>
+    <div class="side-sp"></div>
+    <button class="pill-btn glow" id="teamBtn" type="button"><span>Miembros</span><span class="cnt" id="teamCnt"></span></button>
+    <div class="user-chip" id="userChip">
+      <span id="userAv"></span>
+      <span class="u-info"><span class="u-name" id="userName"></span><span class="u-mail" id="userMail"></span></span>
+      <button class="btn ghost sm" id="signOutBtn" type="button">Salir</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="emptyproj" id="emptyProj" hidden>
+      <h2>Aún no hay proyectos</h2>
+      <p>Crea el primero desde "+ Nuevo proyecto" y luego invita a tu equipo desde "Miembros".</p>
+    </div>
+    <header class="top" id="topBar">
+      <div class="top-l">
+        <i class="pdot" id="pDot"></i>
+        <input class="pname" id="pName" maxlength="80" aria-label="Nombre del proyecto">
+      </div>
+      <span class="role-badge" id="roleBadge"></span>
+      <div class="prog"><span class="bar"><i id="progFill"></i></span><span id="progText"></span></div>
+      <div class="top-r">
+        <button class="btn primary" id="newTaskBtn" type="button">+ Nueva tarea</button>
+        <button class="btn ghost" id="delProjBtn" type="button">Eliminar proyecto</button>
+      </div>
+    </header>
+    <section class="board" id="boardView" aria-label="Tablero por estado"></section>
+  </main>
+
+  <aside class="drawer" id="drawer" hidden aria-label="Detalle de la tarea">
+    <div class="dr-h">
+      <small id="dProj"></small>
+      <span class="saved" id="dSaved" role="status">Guardado</span>
+      <button class="btn ghost sm" id="dClose" type="button">Cerrar</button>
+    </div>
+    <div class="dr-body">
+      <label class="field"><span class="lbl">Tarea</span><input class="input" id="dTitle" maxlength="200" placeholder="¿Qué hay que hacer?"></label>
+      <div class="field"><span class="lbl">Estado</span><div class="stat-grid" id="dStatus"></div></div>
+      <div class="field">
+        <label class="lbl" for="dWho">Persona asignada</label>
+        <select class="input" id="dWho"></select>
+        <button class="btn ghost sm" id="dInvite" type="button" style="justify-self:start" hidden>+ Invitar a alguien al proyecto</button>
+      </div>
+      <label class="field"><span class="lbl">Fecha de entrega</span><input class="input" id="dDue" type="date"></label>
+      <label class="field"><span class="lbl">Notas</span><textarea class="input" id="dNotes" maxlength="10000" placeholder="Detalles, enlaces, acuerdos con el equipo…"></textarea></label>
+    </div>
+    <div class="dr-f"><button class="btn danger" id="dDelete" type="button">Eliminar tarea</button></div>
+  </aside>
+
+  <aside class="drawer" id="teamPanel" hidden aria-label="Miembros del proyecto">
+    <div class="dr-h">
+      <h2>Miembros</h2>
+      <span class="saved" id="tSaved" role="status">Guardado</span>
+      <button class="btn ghost sm" id="tClose" type="button">Cerrar</button>
+    </div>
+    <div class="dr-body">
+      <p class="t-help" id="tHelp"></p>
+      <div class="tlist" id="tList"></div>
+      <div class="terr" id="tErr" role="status"></div>
+      <form class="invite" id="tForm" hidden novalidate>
+        <span class="lbl">Invitar por correo</span>
+        <input class="input" id="tNew" type="email" maxlength="120" placeholder="correo@gmail.com" aria-label="Correo de la persona a invitar" autocomplete="off">
+        <div class="addrow">
+          <select class="input" id="tRole" aria-label="Rol de la persona invitada">
+            <option value="editor">Colaborador (crea y edita tareas)</option>
+            <option value="viewer">Lector (solo ve)</option>
+          </select>
+          <button class="btn primary" type="submit">Invitar</button>
+        </div>
+        <p class="t-help">La persona entra con Google usando ese mismo correo y el proyecto aparece en su cuenta.</p>
+      </form>
+    </div>
+  </aside>
+</div>
+
+<div class="menu" id="menu" role="menu" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
